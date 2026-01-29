@@ -18,24 +18,24 @@ class AiController extends GetxController {
   Future createQuiz() async {
     try {
       log("AiController :: createQuiz()");
-      final request = AIRequestModel(
-        modelApiProvider: ModelAPIProvider.gemini,
-        model: "gemini-2.0-flash-lite",
-        apiKey: GeminiConstants.API_KEY,
-        url: kGeminiUrl,
-        systemPrompt: "You are a professional JSON generator. You output raw JSON only. Output strictly raw JSON. Do not include markdown formatting or any text before/after the JSON object.",
-        userPrompt: generatePrompt(15),
-        stream: false, // set true for streaming
-      );
-      final answer = await executeGenAIRequest(request);
-      print("AI Answer: $answer");
-      String? responseText = answer;
+      // final request = AIRequestModel(
+      //   modelApiProvider: ModelAPIProvider.gemini,
+      //   model: "gemini-2.0-flash-lite",
+      //   apiKey: GeminiConstants.API_KEY,
+      //   url: kGeminiUrl,
+      //   systemPrompt: "You are a professional JSON generator. You output raw JSON only. Output strictly raw JSON. Do not include markdown formatting or any text before/after the JSON object.",
+      //   userPrompt: generatePrompt(15),
+      //   stream: false, // set true for streaming
+      // );
+      // final answer = await executeGenAIRequest(request);
+      // print("AI Answer: $answer");
+      // String? responseText = answer;
 
 
 ///////////ReadyMade//////////////
-//       String? responseText;
-//       await Future.delayed(const Duration(seconds: 3));
-//       responseText = questionsList;
+      var responseText;
+      await Future.delayed(const Duration(seconds: 3));
+      responseText = questionsList[createQuizExplanation.text.toLowerCase()];
 
  ////////
       if (responseText != null) {

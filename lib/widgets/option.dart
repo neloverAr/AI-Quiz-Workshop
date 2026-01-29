@@ -26,12 +26,7 @@ class Option extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-            color: question.showAnswer.value ?
-            (optionIndex == question.answerIndex?
-            Color(0xFFD0FFD1) :
-            optionIndex == question.selectedAnswer.value ?Color(0xFFFFE1E1) :Colors.white
-            ) :
-            optionIndex == question.selectedAnswer.value ? Color(0xFFEEEEEE) : Colors.white,
+            color: getOptionColor(question,optionIndex),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Color(0xFFEEEEEE))
         ),
@@ -46,3 +41,27 @@ class Option extends StatelessWidget {
     );
   }
 }
+
+Color getOptionColor(Question question, int optionIndex) {
+  if (question.showAnswer.value) {
+    if (optionIndex == question.answerIndex) {
+      return const Color(0xFFD0FFD1); // correct
+    }
+    if (optionIndex == question.selectedAnswer.value) {
+      return const Color(0xFFFFE1E1); // wrong
+    }
+  }
+
+  if (optionIndex == question.selectedAnswer.value) {
+    return const Color(0xFFEEEEEE); // selected
+  }
+
+  return Colors.white;
+}
+//
+// question.showAnswer.value ?
+// (optionIndex == question.answerIndex?
+// Color(0xFFD0FFD1) :
+// optionIndex == question.selectedAnswer.value ?Color(0xFFFFE1E1) :Colors.white
+// ) :
+// optionIndex == question.selectedAnswer.value ? Color(0xFFEEEEEE) : Colors.white,

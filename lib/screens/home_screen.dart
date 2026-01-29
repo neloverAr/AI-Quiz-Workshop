@@ -88,6 +88,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
                     child: isLoading? CircularProgressIndicator(color: Colors.white,) :
                     Text("Generate",
